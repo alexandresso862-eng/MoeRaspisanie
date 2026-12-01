@@ -32,6 +32,17 @@ jobs:
           PROJECT_DIR=$(dirname "$SETTINGS")
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
+      - name: Show widget source for diagnosis
+        run: |
+          FILE=$(find source -type f -name "ScheduleWidget.kt" | head -n 1)
+          if [ -n "$FILE" ]; then
+            echo "=== SCHEDULE WIDGET SOURCE ==="
+            cat "$FILE"
+            echo "=== END SOURCE ==="
+          else
+            echo "ScheduleWidget.kt not found"
+          fi
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
